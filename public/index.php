@@ -21,7 +21,10 @@ $path = isset($url['path']) ? $url['path'] : '/';
 //On appelle le contrôleur lié à la route demandée
 switch ($path) {
     case '/':
-        $controller = new ControllerHome(new ModelFile(Utils::connect()),new ViewHome("Accueil", "./assets/styles/home.css", "./assets/scripts/home.js"));  
+        $controller = new ControllerHome(
+            new ModelFile(Utils::connect()),
+            new ViewHome("Accueil", "./assets/styles/home.css", "./assets/scripts/home.js")
+            );  
         $controller->render();
         break;
     case '/search':
