@@ -37,14 +37,19 @@ class ModelFile extends Model{
 
     public function findByName():array{
         try{
-            $req = $this->getDb()->prepare("SELECT f.id, f.name, f.extension, f.size, f.url, f.created_at FROM `file` f WHERE f.name LIKE ?");
+            $req = $this->getDb()->prepare(
+                "SELECT f.id, f.name, f.extension, f.size, f.url, f.created_at 
+                FROM `file` f 
+                WHERE f.name LIKE ?"
+                );
             $cleanName = Utils::sanitize($this->name);
             $searchTerm = '%' .$cleanName . '%';
             $req->bindParam(1, $searchTerm, PDO::PARAM_STR);
             $req->execute();
             return $req->fetchAll(PDO::FETCH_ASSOC);
-        }catch(EXCEPTION $error){
-            die($error->getMessage());
+        }catch(PDOException $error){
+            http_response_code(500);
+            die("Une erreur est survenue lors de la recherche.");
         }
     }
 }
