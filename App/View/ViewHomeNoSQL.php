@@ -27,8 +27,8 @@ class ViewHomeNoSQL extends View {
     <div id="files_container">
     <?php
         foreach($files as $row) {
-            $url = htmlspecialchars((string) $row['url']);
-            $name = htmlspecialchars((string) $row['name']);
+            $url = htmlspecialchars((string) $row['url'], ENT_QUOTES);
+            $name = htmlspecialchars((string) $row['name'], ENT_QUOTES);
     ?>
             <a aria-label="accéder au document" href="<?= $url ?>"><div><img class="pdf" src="./assets/img/logo_pdf.svg" alt="logo document pdf"><p><?= $name ?></p></div><button aria-label="options du document" ><img src="./assets/img/menu_kebab.svg" alt="logo menu kebab"></button></a>
     <?php
