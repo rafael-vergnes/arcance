@@ -14,5 +14,7 @@
             "email": "rafael.vergnes@hotmail.com"
         }
     ],
-    "require": {}
+    "require": {
+        "mongodb/mongodb": "^2.1"
+    }
 }
