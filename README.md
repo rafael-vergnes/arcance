@@ -93,10 +93,10 @@ arcance/
      ```php
      <?php
 
-     const DB_HOST = "localhost";
-     const DB_NAME = "arcance";
-     const DB_USERNAME = "root";
-     const DB_PASSWORD = "root";
+     const DB_HOST = "";
+     const DB_NAME = "";
+     const DB_USERNAME = "";
+     const DB_PASSWORD = "";
      ```
 
 4. **Démarrer le serveur local PHP :**
